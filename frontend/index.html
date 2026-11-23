@@ -371,6 +371,123 @@ header {
 }
 .file-header:first-child { margin-top: 0; }
 
+/* Header status + API key */
+.status {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted);
+}
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.status-dot.ok   { background: var(--green); }
+.status-dot.warn { background: var(--yellow); }
+.status-dot.down { background: var(--red); }
+.api-key-input {
+  display: none;
+  background: var(--bg3); border: 1px solid var(--border); color: var(--txt);
+  border-radius: 6px; padding: 0.3rem 0.6rem; font-size: 0.75rem; width: 160px;
+  font-family: 'JetBrains Mono', monospace; outline: none;
+}
+.api-key-input.visible { display: block; }
+.api-key-input:focus { border-color: var(--accent); }
+
+/* Results header actions */
+.results-header { display: flex; align-items: center; gap: 0.75rem; }
+.results-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+.btn-ghost {
+  margin-left: auto;
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  border-radius: 6px; padding: 0.25rem 0.6rem; font-size: 0.72rem; cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.btn-ghost:hover:not(:disabled) { color: var(--txt); border-color: var(--accent); }
+.btn-ghost:disabled { opacity: .4; cursor: default; }
+.btn-ghost[hidden] { display: none; }
+
+/* Clickable line references (jump to line in the editor) */
+.issue-lines.link { cursor: pointer; text-decoration: underline dotted; }
+.issue-lines.link:hover { color: var(--accent-lt); }
+
+/* Counts row under the score card */
+.counts { display: flex; gap: 0.4rem; margin: -0.4rem 0 1rem; flex-wrap: wrap; }
+.count-chip {
+  font-size: 0.68rem; font-family: 'JetBrains Mono', monospace;
+  padding: 0.12rem 0.5rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted);
+}
+.count-chip.critical   { color: var(--red);    border-color: rgba(248,81,73,.4); }
+.count-chip.warning    { color: var(--yellow); border-color: rgba(227,179,65,.4); }
+.count-chip.suggestion { color: var(--blue);   border-color: rgba(88,166,255,.4); }
+
+/* PR summary + collapsible files */
+.pr-summary {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.85rem 1rem; margin-bottom: 1rem;
+}
+.pr-title { font-weight: 600; font-size: 0.86rem; margin-bottom: 0.5rem; line-height: 1.4; }
+.pr-title a { color: inherit; text-decoration: none; }
+.pr-title a:hover { color: var(--accent-lt); }
+.pr-stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pr-stat {
+  font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 999px;
+  background: var(--bg3); color: var(--muted); border: 1px solid var(--border);
+}
+.pr-stat.green  { color: var(--green);  border-color: var(--green); }
+.pr-stat.yellow { color: var(--yellow); border-color: var(--yellow); }
+.pr-stat.red    { color: var(--red);    border-color: var(--red); }
+.pr-stat[title] { cursor: help; }
+details.file { margin-bottom: 0.6rem; }
+details.file > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-lt);
+  padding: 0.5rem 0; border-bottom: 1px solid var(--border); margin-bottom: 0.6rem;
+}
+details.file > summary::-webkit-details-marker { display: none; }
+details.file > summary::before { content: '▸'; color: var(--muted); transition: transform .15s; }
+details.file[open] > summary::before { transform: rotate(90deg); }
+.file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-score { margin-left: auto; flex-shrink: 0; }
+.file-score.green { color: var(--green); } .file-score.yellow { color: var(--yellow); } .file-score.red { color: var(--red); }
+.file-flag { color: var(--muted); font-size: 0.66rem; flex-shrink: 0; }
+
+/* Monaco: highlight lines that have issues */
+.line-critical   { background: rgba(248,81,73,.12); }
+.line-warning    { background: rgba(227,179,65,.10); }
+.line-suggestion { background: rgba(88,166,255,.08); }
+.glyph-critical::before, .glyph-warning::before, .glyph-suggestion::before {
+  content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; margin: 7px 0 0 6px;
+}
+.glyph-critical::before   { background: var(--red); }
+.glyph-warning::before    { background: var(--yellow); }
+.glyph-suggestion::before { background: var(--blue); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%) translateY(1rem);
+  background: var(--bg3); border: 1px solid var(--border); color: var(--txt);
+  padding: 0.5rem 0.9rem; border-radius: 8px; font-size: 0.8rem;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 10;
+}
+.toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Keyboard focus visibility */
+button:focus-visible, .tab:focus-visible, summary:focus-visible, .issue-lines.link:focus-visible {
+  outline: 2px solid var(--accent-lt); outline-offset: 2px;
+}
+
+/* Narrow screens: stack editor above results instead of a fixed 420px column */
+@media (max-width: 900px) {
+  header { padding: 0 1rem; }
+  .workspace { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; overflow: visible; }
+  .divider { display: none; }
+  .results-pane { min-height: 45vh; border-top: 1px solid var(--border); }
+  .pr-pane { padding: 1.25rem; }
+  .status-text { display: none; }
+  .logo { font-size: 0.82rem; white-space: nowrap; }
+  .tab { padding: 0 0.7rem; white-space: nowrap; font-size: 0.78rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation-duration: 0.01ms !important; }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -381,13 +498,20 @@ header {
 
 <header>
   <div class="logo">AI <span>//</span> Code Reviewer</div>
-  <div class="tab-bar">
-    <div class="tab active" data-tab="snippet">Code snippet</div>
-    <div class="tab" data-tab="pr">GitHub PR</div>
+  <div class="status" id="status" title="Backend status">
+    <span class="status-dot" id="status-dot"></span>
+    <span class="status-text" id="status-text">connecting…</span>
+  </div>
+  <input class="api-key-input" id="api-key-input" type="password" placeholder="API key" autocomplete="off"
+         aria-label="API key required by this server" />
+  <div class="tab-bar" role="tablist">
+    <div class="tab active" data-tab="snippet" role="tab" tabindex="0" aria-selected="true">Code snippet</div>
+    <div class="tab" data-tab="pr" role="tab" tabindex="0" aria-selected="false">GitHub PR</div>
   </div>
 </header>
 
 <div class="workspace">
+<div class="toast" id="toast" role="status"></div>
 
   <!-- ── Editor pane ── -->
   <div class="editor-pane" id="pane-snippet">
@@ -407,7 +531,7 @@ header {
         <option value="html">HTML</option>
         <option value="css">CSS</option>
       </select>
-      <input class="context-input" id="context-input" placeholder="Optional: describe what this code does…" />
+      <input class="context-input" id="context-input" maxlength="500" placeholder="Optional: describe what this code does…" />
       <button class="btn-review" id="btn-review" onclick="runSnippetReview()">
         <span>▶</span> Review
       </button>
@@ -423,7 +547,7 @@ header {
     </div>
     <div>
       <div class="field-label">Context (optional)</div>
-      <input class="pr-input" id="pr-context-input" placeholder="What does this PR do?" />
+      <input class="pr-input" id="pr-context-input" maxlength="500" placeholder="What does this PR do?" />
     </div>
     <button class="btn-full" id="btn-pr-review" onclick="runPRReview()">Review PR</button>
     <p style="font-size:.78rem;color:var(--muted);line-height:1.6">
@@ -438,8 +562,10 @@ header {
   <div class="results-pane">
     <div class="results-header">
       <div class="results-title">Review results</div>
+      <div class="results-meta" id="results-meta"></div>
+      <button class="btn-ghost" id="btn-copy" hidden title="Copy the review as Markdown (e.g. for a PR comment)">Copy as Markdown</button>
     </div>
-    <div class="results-body" id="results-body">
+    <div class="results-body" id="results-body" aria-live="polite">
       <div class="state-empty">
         <div class="icon">⌥</div>
         <p>Paste your code and hit <strong style="color:var(--txt)">Review</strong> to get a structured analysis with severity ratings.</p>
@@ -452,14 +578,94 @@ header {
 <!-- Monaco Editor from CDN -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
 <script>
+/* ── Small utilities ─────────────────────────────────────────── */
+const API = '';  // same origin
+const $ = id => document.getElementById(id);
+
+// All model output and user input goes through this before touching innerHTML.
+// The review text comes from an LLM reading untrusted code, so a prompt-injected
+// diff could otherwise smuggle <script>/<img onerror> into the page (XSS).
+function escHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Browser storage can throw (private mode, blocked site data) — never let it break the app.
+const store = {
+  get(k)    { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } },
+};
+const session = {
+  get(k)    { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } },
+};
+
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('visible'), 2200);
+}
+
+// FastAPI returns `detail` as a string for HTTPException but as an array of
+// {loc, msg} objects for validation (422) errors — handle both.
+async function errorMessage(res) {
+  const body = await res.json().catch(() => ({}));
+  const d = body.detail;
+  if (Array.isArray(d)) return d.map(e => (e.msg || '').replace(/^Value error, /, '')).join('; ');
+  return d || `Request failed (${res.status} ${res.statusText})`;
+}
+
+async function postJson(path, payload) {
+  const headers = { 'Content-Type': 'application/json' };
+  const key = $('api-key-input').value.trim();
+  if (key) headers['X-API-Key'] = key;
+  const res = await fetch(`${API}${path}`, { method: 'POST', headers, body: JSON.stringify(payload) });
+  if (!res.ok) {
+    if (res.status === 401) $('api-key-input').classList.add('visible');
+    throw new Error(await errorMessage(res));
+  }
+  return res.json();
+}
+
+/* ── Backend status ──────────────────────────────────────────── */
+async function checkHealth() {
+  const dot = $('status-dot'), text = $('status-text');
+  try {
+    const res = await fetch(`${API}/health`);
+    const h = await res.json();
+    const model = String(h.model || '').replace(/^claude-/, '').replace(/-\d{8}$/, '');
+    if (h.anthropic_key_set === false) {
+      dot.className = 'status-dot warn';
+      text.textContent = 'API key missing';
+      $('status').title = 'ANTHROPIC_API_KEY is not set on the server — reviews will fail until it is added to .env.';
+    } else {
+      dot.className = 'status-dot ok';
+      text.textContent = model || 'online';
+      $('status').title = `Backend ${h.version || ''} · model ${h.model || '?'}`;
+    }
+    if (h.auth_required) $('api-key-input').classList.add('visible');
+  } catch {
+    dot.className = 'status-dot down';
+    text.textContent = 'offline';
+    $('status').title = 'The backend is not reachable. Is uvicorn running?';
+  }
+}
+
+$('api-key-input').value = session.get('acr-api-key') || '';
+$('api-key-input').addEventListener('change', e => session.set('acr-api-key', e.target.value.trim()));
+
 /* ── Monaco setup ─────────────────────────────────────────────── */
 let editor;
+let decorations = null;
 
-require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
-
-require(['vs/editor/editor.main'], function () {
-  editor = monaco.editor.create(document.getElementById('monaco-container'), {
-    value: `def calculate_discount(price, discount_percent, user):
+const SAMPLE = `def calculate_discount(price, discount_percent, user):
     # Apply discount for premium users
     if user["premium"] == True:
         discount = price * discount_percent / 100
@@ -474,8 +680,17 @@ require(['vs/editor/editor.main'], function () {
 
 # Apply a 20% discount
 result = calculate_discount(100, 20, {"premium": True, "id": "42", "name": "Alice"})
-print(result)`,
-    language: 'python',
+print(result)`;
+
+require.config({ paths: { vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' } });
+
+require(['vs/editor/editor.main'], function () {
+  const savedLang = store.get('acr-lang') || 'auto';
+  $('lang-select').value = savedLang;
+
+  editor = monaco.editor.create($('monaco-container'), {
+    value: store.get('acr-draft') ?? SAMPLE,
+    language: savedLang === 'auto' ? 'python' : savedLang,
     theme: 'vs-dark',
     fontSize: 13,
     fontFamily: "'JetBrains Mono', monospace",
@@ -483,83 +698,127 @@ print(result)`,
     scrollBeyondLastLine: false,
     lineNumbers: 'on',
     renderLineHighlight: 'line',
+    glyphMargin: true,
     padding: { top: 16, bottom: 16 },
     automaticLayout: true,
   });
+  decorations = editor.createDecorationsCollection([]);
+
+  // Keep the draft across reloads, and drop stale issue highlights once the code changes.
+  let saveTimer;
+  editor.onDidChangeModelContent(() => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => store.set('acr-draft', editor.getValue()), 400);
+    decorations.clear();
+  });
+
+  // Cmd/Ctrl+Enter inside the editor (Monaco swallows the document-level keydown).
+  editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, runSnippetReview);
 
   // Sync language selector → Monaco model language
-  document.getElementById('lang-select').addEventListener('change', e => {
-    if (e.target.value !== 'auto') {
-      monaco.editor.setModelLanguage(editor.getModel(), e.target.value);
-    }
+  $('lang-select').addEventListener('change', e => {
+    store.set('acr-lang', e.target.value);
+    if (e.target.value !== 'auto') monaco.editor.setModelLanguage(editor.getModel(), e.target.value);
   });
 });
+
+function firstLine(lines) {
+  const m = /^(\d+)/.exec(String(lines));
+  return m ? Number(m[1]) : null;
+}
+
+function lineRange(lines) {
+  const m = /^(\d+)(?:-(\d+))?$/.exec(String(lines));
+  return m ? [Number(m[1]), Number(m[2] || m[1])] : null;
+}
+
+// Highlight every line that has an issue, coloured by severity, with a gutter dot.
+function highlightIssues(issues) {
+  if (!editor || !decorations) return;
+  const maxLine = editor.getModel().getLineCount();
+  decorations.set((issues || []).flatMap(issue => {
+    const range = lineRange(issue.lines);
+    if (!range || range[0] > maxLine) return [];
+    return [{
+      range: new monaco.Range(range[0], 1, Math.min(range[1], maxLine), 1),
+      options: {
+        isWholeLine: true,
+        className: `line-${issue.severity}`,
+        glyphMarginClassName: `glyph-${issue.severity}`,
+        hoverMessage: { value: `**${issue.severity} · ${issue.category}** — ${issue.description}` },
+      },
+    }];
+  }));
+}
+
+function jumpToLine(n) {
+  if (!editor || !n) return;
+  editor.revealLineInCenter(n);
+  editor.setPosition({ lineNumber: n, column: 1 });
+  editor.focus();
+}
 
 /* ── Tabs ────────────────────────────────────────────────────── */
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    const target = tab.dataset.tab;
-    document.getElementById('pane-snippet').style.display = target === 'snippet' ? 'flex' : 'none';
-    document.getElementById('pane-pr').classList.toggle('active', target === 'pr');
-    // Trigger Monaco relayout after tab switch
-    if (target === 'snippet' && editor) setTimeout(() => editor.layout(), 50);
+function activateTab(tab) {
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t === tab);
+    t.setAttribute('aria-selected', String(t === tab));
   });
+  const target = tab.dataset.tab;
+  $('pane-snippet').style.display = target === 'snippet' ? 'flex' : 'none';
+  $('pane-pr').classList.toggle('active', target === 'pr');
+  if (target === 'snippet' && editor) setTimeout(() => editor.layout(), 50);
+  if (target === 'pr') $('pr-url-input').focus();
+}
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateTab(tab); } });
 });
 
-/* ── Review helpers ──────────────────────────────────────────── */
-const API = '';  // same origin
-
-function setLoading(btnId, loading) {
-  const btn = document.getElementById(btnId);
-  btn.disabled = loading;
-  btn.textContent = loading ? '⏳ Reviewing…' : btnId === 'btn-review' ? '▶ Review' : 'Review PR';
-}
-
-function showLoading() {
-  document.getElementById('results-body').innerHTML = `
-    <div class="state-empty">
-      <div class="spinner"></div>
-      <p>Analysing with Claude…</p>
-    </div>`;
-}
-
+/* ── Rendering ───────────────────────────────────────────────── */
 function scoreClass(n) {
   if (n >= 7) return 'green';
   if (n >= 4) return 'yellow';
   return 'red';
 }
 
-function renderReview(review) {
-  const cls = scoreClass(review.score);
+const SEVERITIES = ['critical', 'warning', 'suggestion'];
+const DOTS = { critical: '🔴', warning: '🟡', suggestion: '🔵' };
+
+function renderReview(review, { linkLines = false } = {}) {
+  const score = Number(review.score) || 0;
   const bySeverity = { critical: [], warning: [], suggestion: [] };
   (review.issues || []).forEach(i => (bySeverity[i.severity] || []).push(i));
 
   let html = `
     <div class="score-card">
-      <div class="score-ring ${cls}">${review.score}</div>
+      <div class="score-ring ${scoreClass(score)}" aria-label="Score ${score} out of 10">${score}</div>
       <div class="score-info">
-        <div class="verdict">${review.verdict}</div>
-        <div class="lang">${review.language}</div>
+        <div class="verdict">${escHtml(review.verdict)}</div>
+        <div class="lang">${escHtml(review.language)}</div>
       </div>
-    </div>
-    <div class="summary-text">${review.summary}</div>`;
+    </div>`;
 
-  const severities = ['critical', 'warning', 'suggestion'];
-  let hasIssues = false;
-  severities.forEach(sev => {
+  const chips = SEVERITIES.filter(s => bySeverity[s].length)
+    .map(s => `<span class="count-chip ${s}">${bySeverity[s].length} ${s}</span>`).join('');
+  if (chips) html += `<div class="counts">${chips}</div>`;
+
+  html += `<div class="summary-text">${escHtml(review.summary)}</div>`;
+
+  SEVERITIES.forEach(sev => {
     const issues = bySeverity[sev];
     if (!issues.length) return;
-    hasIssues = true;
-    const dot = sev === 'critical' ? '🔴' : sev === 'warning' ? '🟡' : '🔵';
     html += `<div class="severity-group">
-      <div class="severity-label ${sev}">${dot} ${sev} (${issues.length})</div>`;
+      <div class="severity-label ${sev}">${DOTS[sev]} ${sev} (${issues.length})</div>`;
     issues.forEach(issue => {
+      const line = firstLine(issue.lines);
+      const lineAttr = linkLines && line
+        ? ` class="issue-lines link" data-line="${line}" tabindex="0" role="button" title="Jump to line ${line}"`
+        : ` class="issue-lines"`;
       html += `<div class="issue-card ${sev}">
         <div class="issue-top">
-          <span class="issue-category">${issue.category}</span>
-          <span class="issue-lines">line ${issue.lines}</span>
+          <span class="issue-category">${escHtml(issue.category)}</span>
+          <span${lineAttr}>line ${escHtml(issue.lines)}</span>
         </div>
         <div class="issue-desc">${escHtml(issue.description)}</div>
         <div class="issue-fix"><strong>Fix:</strong> ${escHtml(issue.suggestion)}</div>
@@ -568,103 +827,184 @@ function renderReview(review) {
     html += `</div>`;
   });
 
-  if (!hasIssues) {
+  if (!(review.issues || []).length) {
     html += `<div class="all-good">✅ No issues found — looks clean!</div>`;
   }
-
   return html;
 }
 
-function escHtml(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+function renderPRReview(pr) {
+  const failed = pr.files.filter(f => f.failed).length;
+  const skipped = pr.skipped_files || [];
+  const avg = pr.average_score;
+  let html = `<div class="pr-summary">
+    <div class="pr-title"><a href="${escHtml(pr.pr_url)}" target="_blank" rel="noopener noreferrer">${escHtml(pr.pr_title)}</a></div>
+    <div class="pr-stats">
+      ${avg != null ? `<span class="pr-stat ${scoreClass(avg)}">Avg ${avg}/10</span>` : ''}
+      ${pr.overall_verdict ? `<span class="pr-stat">${escHtml(pr.overall_verdict)}</span>` : ''}
+      <span class="pr-stat">${pr.files.length} reviewed</span>
+      ${pr.total_critical ? `<span class="pr-stat red">${pr.total_critical} critical</span>` : ''}
+      ${failed ? `<span class="pr-stat red">${failed} failed</span>` : ''}
+      ${skipped.length ? `<span class="pr-stat" title="${escHtml(skipped.join('\n'))}">${skipped.length} skipped</span>` : ''}
+    </div>
+  </div>`;
+
+  // Worst files first and expanded; clean files collapsed so the eye lands on problems.
+  const files = [...pr.files].sort((a, b) => (a.failed - b.failed) || (a.review.score - b.review.score));
+  files.forEach(f => {
+    const open = f.failed || f.review.score < 7 || (f.review.issues || []).some(i => i.severity === 'critical');
+    html += `<details class="file"${open ? ' open' : ''}>
+      <summary>
+        <span class="file-name" title="${escHtml(f.filename)}">${escHtml(f.filename)}</span>
+        ${f.truncated ? '<span class="file-flag" title="Diff was truncated before review">truncated</span>' : ''}
+        <span class="file-score ${f.failed ? 'red' : scoreClass(f.review.score)}">${f.failed ? 'failed' : f.review.score + '/10'}</span>
+      </summary>
+      ${renderReview(f.review)}
+    </details>`;
+  });
+  return html;
+}
+
+/* ── Markdown export (paste straight into a PR comment) ──────── */
+let lastResult = null;   // { kind: 'snippet' | 'pr', data }
+
+function reviewToMarkdown(r, heading) {
+  const lines = [];
+  if (heading) lines.push(heading, '');
+  lines.push(`**Score:** ${r.score}/10 · **Verdict:** ${r.verdict} · **Language:** ${r.language}`, '', r.summary, '');
+  SEVERITIES.forEach(sev => {
+    const issues = (r.issues || []).filter(i => i.severity === sev);
+    if (!issues.length) return;
+    lines.push(`#### ${DOTS[sev]} ${sev[0].toUpperCase() + sev.slice(1)} (${issues.length})`);
+    issues.forEach(i => lines.push(`- **${i.category}** (line ${i.lines}): ${i.description}\n  - _Fix:_ ${i.suggestion}`));
+    lines.push('');
+  });
+  if (!(r.issues || []).length) lines.push('No issues found.', '');
+  return lines.join('\n');
+}
+
+function resultToMarkdown(result) {
+  if (result.kind === 'snippet') return reviewToMarkdown(result.data, '## AI code review');
+  const pr = result.data;
+  const parts = [`## AI review: ${pr.pr_title}`, ''];
+  if (pr.average_score != null) parts.push(`Average score **${pr.average_score}/10** across ${pr.files.length} file(s).`, '');
+  pr.files.forEach(f => parts.push(reviewToMarkdown(f.review, `### \`${f.filename}\`${f.failed ? ' (review failed)' : ''}`)));
+  parts.push('_Generated by AI Code Reviewer — verify before acting._');
+  return parts.join('\n');
+}
+
+$('btn-copy').addEventListener('click', async () => {
+  if (!lastResult) return;
+  const md = resultToMarkdown(lastResult);
+  try {
+    await navigator.clipboard.writeText(md);
+    toast('Copied review as Markdown');
+  } catch {
+    // Clipboard API is blocked on plain http (non-localhost) and in some iframes.
+    const ta = Object.assign(document.createElement('textarea'), { value: md });
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    toast(ok ? 'Copied review as Markdown' : 'Copy failed — select the text manually');
+  }
+});
+
+/* ── Shared run flow ─────────────────────────────────────────── */
+let inFlight = false;
+
+function showLoading(label) {
+  $('results-body').innerHTML = `
+    <div class="state-empty">
+      <div class="spinner"></div>
+      <p>${escHtml(label)}</p>
+    </div>`;
+  $('results-meta').textContent = '';
+  $('btn-copy').hidden = true;
+}
+
+function showError(message) {
+  $('results-body').innerHTML = `
+    <div class="state-empty">
+      <div class="icon">⚠️</div>
+      <p style="color:var(--red)">${escHtml(message)}</p>
+    </div>`;
+}
+
+async function run({ buttonId, idleHtml, loadingLabel, request, render, kind }) {
+  if (inFlight) return;   // ignore double-submits (button + Cmd+Enter)
+  inFlight = true;
+  const btn = $(buttonId);
+  btn.disabled = true;
+  btn.textContent = '⏳ Reviewing…';
+  showLoading(loadingLabel);
+  const started = performance.now();
+  try {
+    const data = await request();
+    $('results-body').innerHTML = render(data);
+    $('results-meta').textContent = `${((performance.now() - started) / 1000).toFixed(1)}s`;
+    lastResult = { kind, data };
+    $('btn-copy').hidden = false;
+  } catch (e) {
+    showError(e.message || 'Something went wrong.');
+    lastResult = null;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = idleHtml;
+    inFlight = false;
+  }
 }
 
 /* ── Snippet review ──────────────────────────────────────────── */
-async function runSnippetReview() {
+function runSnippetReview() {
   const code = editor ? editor.getValue() : '';
-  if (!code.trim()) return;
-
-  setLoading('btn-review', true);
-  showLoading();
-
-  try {
-    const res = await fetch(`${API}/review`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        code,
-        language: document.getElementById('lang-select').value,
-        context:  document.getElementById('context-input').value,
-      }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || 'Unknown error');
-    }
-
-    const review = await res.json();
-    document.getElementById('results-body').innerHTML = renderReview(review);
-  } catch (e) {
-    document.getElementById('results-body').innerHTML = `
-      <div class="state-empty">
-        <div class="icon">⚠️</div>
-        <p style="color:var(--red)">${escHtml(e.message)}</p>
-      </div>`;
-  } finally {
-    setLoading('btn-review', false);
-    const btn = document.getElementById('btn-review');
-    btn.innerHTML = '<span>▶</span> Review';
-  }
+  if (!code.trim()) { toast('Paste some code first'); return; }
+  return run({
+    kind: 'snippet',
+    buttonId: 'btn-review',
+    idleHtml: '<span>▶</span> Review',
+    loadingLabel: 'Analysing with Claude…',
+    request: () => postJson('/review', {
+      code,
+      language: $('lang-select').value,
+      context: $('context-input').value,
+    }),
+    render: review => {
+      highlightIssues(review.issues);
+      return renderReview(review, { linkLines: true });
+    },
+  });
 }
 
 /* ── PR review ───────────────────────────────────────────────── */
-async function runPRReview() {
-  const url = document.getElementById('pr-url-input').value.trim();
-  if (!url) return;
+const PR_URL_RE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/;
 
-  setLoading('btn-pr-review', true);
-  showLoading();
-
-  try {
-    const res = await fetch(`${API}/review-pr`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        pr_url:  url,
-        context: document.getElementById('pr-context-input').value,
-      }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ detail: res.statusText }));
-      throw new Error(err.detail || 'Unknown error');
-    }
-
-    const prReview = await res.json();
-    let html = `<p style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">${escHtml(prReview.pr_title)}</p>`;
-    prReview.files.forEach(f => {
-      html += `<div class="file-header">📄 ${escHtml(f.filename)}</div>`;
-      html += renderReview(f.review);
-    });
-    document.getElementById('results-body').innerHTML = html;
-  } catch (e) {
-    document.getElementById('results-body').innerHTML = `
-      <div class="state-empty">
-        <div class="icon">⚠️</div>
-        <p style="color:var(--red)">${escHtml(e.message)}</p>
-      </div>`;
-  } finally {
-    setLoading('btn-pr-review', false);
-    document.getElementById('btn-pr-review').textContent = 'Review PR';
-  }
+function runPRReview() {
+  const url = $('pr-url-input').value.trim();
+  if (!url) { $('pr-url-input').focus(); return; }
+  if (!PR_URL_RE.test(url)) { showError('That doesn’t look like a GitHub PR URL — expected https://github.com/owner/repo/pull/42'); return; }
+  return run({
+    kind: 'pr',
+    buttonId: 'btn-pr-review',
+    idleHtml: 'Review PR',
+    loadingLabel: 'Fetching the diff and reviewing each file…',
+    request: () => postJson('/review-pr', { pr_url: url, context: $('pr-context-input').value }),
+    render: renderPRReview,
+  });
 }
 
-// Keyboard shortcut: Cmd/Ctrl+Enter to review
+// Jump to a line when an issue's line reference is clicked (snippet reviews only).
+$('results-body').addEventListener('click', e => {
+  const el = e.target.closest('.issue-lines.link');
+  if (el) jumpToLine(Number(el.dataset.line));
+});
+$('results-body').addEventListener('keydown', e => {
+  const el = e.target.closest('.issue-lines.link');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); jumpToLine(Number(el.dataset.line)); }
+});
+
+$('pr-url-input').addEventListener('keydown', e => { if (e.key === 'Enter') runPRReview(); });
+
+// Keyboard shortcut: Cmd/Ctrl+Enter to review (outside the editor)
 document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
     const activeTab = document.querySelector('.tab.active').dataset.tab;
@@ -672,6 +1012,8 @@ document.addEventListener('keydown', e => {
     else runPRReview();
   }
 });
+
+checkHealth();
 </script>
 </body>
 </html>
